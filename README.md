@@ -98,7 +98,7 @@ As a result, the merged label becomes: CasEN_Stanza_priority
 This indicates that CasEN and Stanza agreed on both the entity and the label, and their interpretation takes precedence over spaCy’s.
 
 ---
-## 📊 Named Entity Recognition (NER) – Evaluation Results
+##  Named Entity Recognition (NER) – Evaluation Results
 
 This section presents the evolution of NER performance across different configurations using **CasEN**, **SpaCy**, **Stanza**, and optimized graph sequences.
 
