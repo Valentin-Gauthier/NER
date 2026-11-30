@@ -1,4 +1,4 @@
-# 🧠 Named Entity Recognition (NER)
+#  Named Entity Recognition (NER)
 
 This project focuses on optimizing a natural language processing (NLP) pipeline to detect and classify named entities in **French texts**, across the following categories:
 
@@ -15,7 +15,7 @@ We leverage **multiple NER tools** to maximize accuracy:
 
 ---
 
-### 📁 Single vs. Multiple Corpus Processing
+###  Single vs. Multiple Corpus Processing
 
 We implemented an option that lets you choose whether to generate **one file per description** or a **single file for all descriptions combined**.
 
@@ -29,11 +29,11 @@ To preserve the traceability of each description's origin, we wrap them with cus
 
 This allows the system to:
 
-- ✅ Significantly reduce execution time (more than 2× faster in our tests)
+-  Significantly reduce execution time (more than 2× faster in our tests)
 
-- ✅ Better exploit generic graph-based rules, which can tag all similar entities once one is found
+-  Better exploit generic graph-based rules, which can tag all similar entities once one is found
 
-📊 Entity Detection Results
+ Entity Detection Results
 
 | Mode                     | Total Entities Found | Gain    |
 | ------------------------ | -------------------- | ------- |
@@ -43,13 +43,13 @@ This allows the system to:
 
 ---
 
-## 🚀 CasEN Optimization (method : casENOpti)
+##  CasEN Optimization (method : casENOpti)
 
 We then evaluated the **precision** and **entity yield** of each graph individually.
 
 This analysis helped us identify certain graphs or combinations of graphs that provided the most benefit. We leveraged this insight to **prioritize and retain their extracted entities**, even if they were not detected by other systems.
 
-### 🔍 Example of a Graph Sequence
+###  Example of a Graph Sequence
 
 | Step            | Graph Name               |
 |------------------|--------------------------|
@@ -61,7 +61,7 @@ These optimized sequences allow us to improve both recall and consistency across
 
 
 ---
-## 🔄 Multi-Model Entity Detection & Cross-Validation
+##  Multi-Model Entity Detection & Cross-Validation
 
 Each text description is first processed individually by all three systems (**CasEN**, **spaCy**, and **Stanza**).
 Then, we apply a **cross-validation strategy** during result fusion:
@@ -78,7 +78,7 @@ When an entity is detected by **multiple systems with different labels**, we app
 * Entities found by **more systems** are considered more reliable.
 * If systems agree on the **entity** but not on the **label**, we prioritize the **most frequent or reliable label** among agreeing systems.
 
-⚠️ **Important:** Currently, this system works only for **PER** entities.  
+ **Important:** Currently, this system works only for **PER** entities.  
 After a brief analysis, this configuration appears to yield the highest number of entities with minimal loss in precision.
 We have also combined this with a dictionary of words that are often taken by these graphs but that we know are not good (a list that eliminates certain ambiguities with PERs).
 
@@ -118,31 +118,31 @@ Entities detected using the intersection of CasEN and SpaCy systems at the begin
 
 
 
-### 📁 CasEN on Single Corpus File (CasEN ∩ SpaCy)
+###  CasEN on Single Corpus File (CasEN ∩ SpaCy)
 
 Performance after switching to a **single concatenated file** approach for CasEN.
 
 | Category | Total Entities | Accuracy | Entity Gain | Accuracy Loss |
 |----------|----------------|----------|--------------|----------------|
-| NE       | 5,327          | ✅ 97.61%   | 🔼 +30.40%     | 🔽 -0.06%         |
-| PER      | 4,236          | ✅ 98.31%   | 🔼 +51.37%     | 🔽 -0.37%         |
-| LOC      | 952            | ✅ 98.83%   | 🔽 -21.45%     | 🔼 +0.15%         |
-| ORG      | 139            | ⚠️ 66.92%   | 🔼 +7.75%      | 🔽 -0.26%         |
-| MISC     | 0              | ❌ 0.00%    | ➖ 0.00%       | ➖ 0.00%          |
+| NE       | 5,327          |  97.61%   |  +30.40%     |  -0.06%         |
+| PER      | 4,236          |  98.31%   |  +51.37%     |  -0.37%         |
+| LOC      | 952            |  98.83%   |  -21.45%     |  +0.15%         |
+| ORG      | 139            |  66.92%   |  +7.75%      |  -0.26%         |
+| MISC     | 0              |  0.00%    |  0.00%       |  0.00%          |
 
 
 
-### 🚀 CasEN + Optimized Graphs
+###  CasEN + Optimized Graphs
 
 Results using **CasEN with graph optimization** strategies.
 
 | Category | Total Entities | Accuracy | Entity Gain | Accuracy Loss |
 |----------|----------------|----------|--------------|----------------|
-| NE       | 6,010          | ✅ 97.14%   | 🔼 +12.82%     | 🔽 -0.47%         |
-| PER      | 4,491          | ✅ 98.00%   | 🔼 +6.02%      | 🔽 -0.31%         |
-| LOC      | 1,294          | ✅ 97.78%   | 🔼 +35.92%     | 🔼 +1.05%         |
-| ORG      | 225            | ⚠️ 75.12%   | 🔼 +61.87%     | 🔽 -8.20%         |
-| MISC     | 0              | ❌ 0.00%    | ➖ 0.00%       | ➖ 0.00%          |
+| NE       | 6,010          |  97.14%   |  +12.82%     |  -0.47%         |
+| PER      | 4,491          |  98.00%   |  +6.02%      |  -0.31%         |
+| LOC      | 1,294          |  97.78%   |  +35.92%     |  +1.05%         |
+| ORG      | 225            |  75.12%   |  +61.87%     |  -8.20%         |
+| MISC     | 0              |  0.00%    |  0.00%       |  0.00%          |
 
 
 ### Full System: CasEN + SpaCy + Stanza + Optimization & Priority Rules
@@ -151,35 +151,35 @@ Final performance combining **all systems** with **graph priority strategies** a
 
 | Category | Total Entities | Accuracy | Entity Gain | Accuracy Loss |
 |----------|----------------|----------|--------------|----------------|
-| NE       | 7,086          | ✅ 97.08%   | 🔼 +17.90%     | 🔽 -0.06%         |
-| PER      | 5,592          | ✅ 97.37%   | 🔼 +24.52%     | 🔽 -0.63%         |
-| LOC      | 1,267          | ✅ 98.30%   | 🔽 -2.09%      | 🔼 +0.52%         |
-| ORG      | 227            | ⚠️ 82.84%   | 🔼 +0.89%      | 🔽 -7.72%         |
-| MISC     | 0              | ❌ 0.00%    | ➖ 0.00%       | ➖ 0.00%          |
+| NE       | 7,086          |  97.08%   |  +17.90%     |  -0.06%         |
+| PER      | 5,592          |  97.37%   |  +24.52%     |  -0.63%         |
+| LOC      | 1,267          |  98.30%   |  -2.09%      |  +0.52%         |
+| ORG      | 227            |  82.84%   |  +0.89%      |  -7.72%         |
+| MISC     | 0              |  0.00%    |  0.00%       |  0.00%          |
 
 
 
-#### ✅ Summary
+####  Summary
 
 
 | Category | Total Entities | Accuracy | Entity Gain | Accuracy Loss |
 |----------|----------------|----------|--------------|----------------|
-| NE       | 7,086          | ✅97.08%   | 🔼 +73.46%     | 🔽 -0.60%         |
-| PER      | 5,592          | ✅97.37%   | 🔼 +103.79%     | 🔽 -1.31%        |
-| LOC      | 1,267          | ✅98.30%   | 🔼 +4.54%      | 🔽 -0.38%         |
-| ORG      | 227            | ⚠️ 82.84%   | 🔼 +75.97%      | 🔼 +16.18%         |
-| MISC     | 0              | ❌ 0.00%    | ➖ 0.00%       | ➖ 0.00%          |
+| NE       | 7,086          | 97.08%   |  +73.46%     |  -0.60%         |
+| PER      | 5,592          | 97.37%   |  +103.79%     |  -1.31%        |
+| LOC      | 1,267          | 98.30%   |  +4.54%      |  -0.38%         |
+| ORG      | 227            |  82.84%   |  +75.97%      |  +16.18%         |
+| MISC     | 0              |  0.00%    |  0.00%       |  0.00%          |
 
 ---
-## 🔄 Suggestions for Further Work / Improvements
+##  Suggestions for Further Work / Improvements
 
-- ✅ After two months, several updates have been made to CasEN. It would be beneficial to reanalyze the graphs (as some have changed!) in order to update the `CasENOpti` configuration.
+-  After two months, several updates have been made to CasEN. It would be beneficial to reanalyze the graphs (as some have changed!) in order to update the `CasENOpti` configuration.
 
-- ✅ Additionally, further analysis could be performed by modifying the order in which the graphs are applied particularly for the `Generique`     graphs.
+-  Additionally, further analysis could be performed by modifying the order in which the graphs are applied particularly for the `Generique`     graphs.
 
-- ✅ It could also be very interesting to replace the single text file generated for CasEN with several ‘collection’ type files, grouping EPGs from the same collection together. We can probably imagine a more coherent result for the use of generic graphs in this case.
+-  It could also be very interesting to replace the single text file generated for CasEN with several ‘collection’ type files, grouping EPGs from the same collection together. We can probably imagine a more coherent result for the use of generic graphs in this case.
 
-- ✅ We could also analyse the file containing the descriptions a little more and devise a system for deleting descriptions that are the same, to reduce the workload afterwards. While keeping the information to be able to put the entities with the right descriptions in afterwards.
+-  We could also analyse the file containing the descriptions a little more and devise a system for deleting descriptions that are the same, to reduce the workload afterwards. While keeping the information to be able to put the entities with the right descriptions in afterwards.
 
 - Adding exlude words to the dictionary for PERs.
 
@@ -188,10 +188,10 @@ Final performance combining **all systems** with **graph priority strategies** a
   When both a composite and an atomic method detect the same entity but assign different categories, the system applies a priority rule in favor of the composite method.  
   (It might also be worth exploring comparisons between atomic methods themselves to refine the decision-making process.)
 
-⚠️ **Important:** All tests and analyses were carried out on a single day's data set. It is possible that by working on much larger data sets, certain functions may no longer work or certain optimisations may no longer be consistent.
+ **Important:** All tests and analyses were carried out on a single day's data set. It is possible that by working on much larger data sets, certain functions may no longer work or certain optimisations may no longer be consistent.
 
 
-## 📅 Installation
+##  Installation
 
 ### 1. Clone the repository
 
@@ -214,7 +214,7 @@ Before running the project, make sure to edit the `config.yaml` file to configur
 
 ---
 
-## ✍️ Author
+##  Author
 
 Valentin — Bachelor’s degree, 3rd year, Computer Science<br>
 Internship at LIFAT - 2025
